@@ -8,11 +8,17 @@
     <link rel="stylesheet" href="blog.css">
 </head>
 <body>
-    <div></div>
     <header>
-        <h1>masonjohnson.ca</h1>
+        <h1><a href="/">masonjohnson.ca</a></h1>
     </header>
     <main>
+        <input type="text" id="search">
+        <select id="sortType">
+            <option value="newest" selected>newest</option>
+            <option value="oldest">oldest</option>
+            <option value="a-z">a-z</option>
+            <option value="z-a">z-a</option>
+        </select>
         <ul id="posts">
             <li>
                 <a href="#">
@@ -31,6 +37,12 @@
                 <a href="#">
                     <span class="title">Blog Post 0</span>
                     <span class="date">20260100</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span class="title">Test Post</span>
+                    <span class="date">20250606</span>
                 </a>
             </li>
         </ul>
