@@ -7,6 +7,8 @@ class ListViewer {
 
         this.searchInput.addEventListener("input", () => this.search(this.searchInput.value))
         this.sortType.addEventListener("change", () => this.sort());
+
+        this.sort();
     }
 
     logItems() {
@@ -20,7 +22,6 @@ class ListViewer {
     }
 
     sort() {
-
         let type = this.sortType.selectedOptions[0].value;
 
         switch (type) {
@@ -71,7 +72,3 @@ class ListViewer {
 }
 
 const l = new ListViewer(posts, search, sortType);
-// l.log();
-// l.appendItems();
-l.search();
-l.sort();
