@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mason Johnson – Portfolio</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+    <header>
+        <h1><a href="/">masonjohnson.ca</a></h1>
+    </header>
+    <main>
+        <div id="tabs">
+            <label class="tab">
+                <input type="radio" name="tabs" id="programmingTab" value="programming" checked>
+                <span>Programming</span>
+            </label>
+            <label class="tab">
+                <input type="radio" name="tabs" id="musicTab" value="music">
+                <span>Music</span>
+            </label>
+            <label class="tab">
+                <input type="radio" name="tabs" id="artTab" value="art">
+                <span>Art</span>
+            </label>
+        </div>
+        <div id="programming">
+            <ul id="programmingPosts">
+                <li>
+                    <a href="#">
+                        <span class="title">Blog Post 1</span>
+                        <span class="date">20260101</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div id="music">
+            <ul id="musicPosts">
+                <li>
+                    <a href="#">
+                        <span class="title">Blog Post 0</span>
+                        <span class="date">20260100</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div id="art">
+            <ul id="artPosts">
+                <li>
+                    <a href="#">
+                        <span class="title">Test Post</span>
+                        <span class="date">20250606</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </main>
+    <script src="portfolio.js"></script>
+</body>
+</html>
