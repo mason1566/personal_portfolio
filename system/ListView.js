@@ -1,4 +1,4 @@
-class ListView {
+export class ListView {
     constructor(list, getKeyFunc) {
         this.list = list;
         this.items = [...list.children];
@@ -7,7 +7,7 @@ class ListView {
         // this.searchInput.addEventListener("input", () => this.search(this.searchInput.value));
     };
 
-    _appendItems() {
+    refreshItems() {
         this.list.append(...this.items);
     };
 
@@ -16,7 +16,7 @@ class ListView {
     }
 
     sortByNumericKeyDescending(getKeyFunc) {
-        this.items.sort((a, b) => getKeyFunc(a) - getKeyFunc(b));
+        this.items.sort((a, b) => getKeyFunc(b) - getKeyFunc(a));
     }
 
     search(text = "") {
@@ -28,7 +28,7 @@ class ListView {
         }
 
         for (const li of this.items) {
-            const key = this.getKey(key);
+            const key = this.getKey(li);
             if (key.toLowerCase().includes(text.toLowerCase())) li.style.display = "";
             else li.style.display = "none";
         }
