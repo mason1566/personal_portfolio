@@ -3,8 +3,6 @@ export class ListView {
         this.list = list;
         this.items = [...list.children];
         this.getKey = (li) => getKeyFunc(li);
-
-        // this.searchInput.addEventListener("input", () => this.search(this.searchInput.value));
     };
 
     refreshItems() {
