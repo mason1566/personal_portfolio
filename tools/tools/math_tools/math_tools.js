@@ -74,8 +74,6 @@ class CalculatorView {
     }
 
     renderFormula(formula) {
-        console.log(formula);
-
         this.mathDiv.innerHTML = "";
         this.inputs = {};
 
