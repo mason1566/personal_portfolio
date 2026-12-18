@@ -78,6 +78,16 @@ class CalculatorView {
 
         this.mathDiv.innerHTML = "";
         this.inputs = {};
+
+        // create header explaining formula
+        const details = document.createElement("details");
+        details.innerHTML = `
+            <summary>
+                <b>${formula.name}:</b> ${formula.lhs} = ${formula.rhs}
+            </summary>
+            <b>Description:</b> Test Description
+        `;
+        this.mathDiv.appendChild(details);
         
         // setup variable input elements
         formula.variables.forEach(v => {
@@ -103,7 +113,7 @@ class CalculatorView {
         const output = document.createElement("div");
         this.mathDiv.appendChild(output);
         const text = document.createElement("b");
-        text.innerText = "" + formula.lhs + ": ";
+        text.innerText = "" + formula.lhs + " = ";
         this.mathDiv.appendChild(text);
         this.result = document.createElement("span");
         this.mathDiv.appendChild(this.result);
