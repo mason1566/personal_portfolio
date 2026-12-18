@@ -137,18 +137,12 @@ class CalculatorController {
         this.view.renderFormula(formula);
 
         // set up input event listeners
-        Object.keys(this.view.inputs).forEach(k => {
-            this.view.inputs[k].addEventListener("input", () => {
-                this.view.inputs[k].value = sanitizeDecimalInput(this.view.inputs[k].value);
-                this.model.variables[k] = parseFloat(this.view.inputs[k].value);
-                this.update();
-            });
-        });
-
         Object.entries(this.view.inputs).forEach(([k, v]) => {
             v.addEventListener("input", () => {
                 v.value = sanitizeDecimalInput(v.value);
-                this.model.variables[k] = (v.value) ? parseFloat(v.value) : "";
+                if (v.value == null || v.value === "" || v.value == "-" || v.value == ".") 
+                    return;
+                this.model.variables[k] = (v.value) ? Decimal(v.value) : "";
                 this.update();
             });
         })
@@ -157,6 +151,7 @@ class CalculatorController {
     }
 
     update() {
+        // Try calculation
         try {
             let result = this.model.calculate();
             this.view.renderResult(result);
@@ -168,9 +163,10 @@ class CalculatorController {
 
 function sanitizeDecimalInput(input) {
     const valid = input
-        .replace(/[^0-9.]/g, '')
-        .replace(/(\..*)\./g, '$1');
-    // console.log(valid)
+        .replace(/[^0-9.-]/g, '')   // 1. Allow digits, dots, and minus signs
+        .replace(/(?!^)-/g, '')     // 2. Remove any minus sign not at the start
+        .replace(/(\..*)\./g, '$1'); // 3. Keep only the first decimal point
+
     return valid;
 }
 
@@ -180,99 +176,15 @@ const formulas = [
         lhs: "V",
         rhs: "I × R",
         variablesArray: [ "I", "R" ],
-        calculateFunc: ({ I, R}) => I * R,
+        calculateFunc: ({ I, R}) => I.times(R),
     }),
     new Formula({
         name: "Slope-Intercept",
         lhs: "y",
         rhs: "mx + b",
         variablesArray: [ "m", "x", "b" ],
-        calculateFunc: ({ m, x, b }) => m * x + b,
+        calculateFunc: ({ m, x, b }) => m.times(x).plus(b),
     }),
 ]
 
-
-
-formulaSelect.addEventListener("input", (event) => {
-    // selectFormula(event.target.value)
-});
-
 const controller = new CalculatorController(formulas);
-
-
-
-
-
-
-
-
-
-
-
-// let currentFormula = null;
-
-/*
-function selectFormula(name) {
-    const formula = formulas.find((f) => f.name == name);
-    if (!formula) 
-        return;
-    currentFormula = formula;
-
-    // create input elements for variables
-    createFormulaInputs(formula.variables);
-}
-*/
-
-// const validNumber = /^-?\d*\.?\d*$/;
-
-/*
-function createFormulaInputs(variables) {
-    // clear current inputs
-    math.innerHTML = "";
-
-    Object.keys(variables).forEach(v => {
-        const li = document.createElement("li");
-
-        const text = document.createElement("b");
-        text.innerText = `${v}: `;
-        li.appendChild(text);
-
-        const input = document.createElement("input");
-        input.type = "text";
-        input.inputMode = "decimal";
-        input.pattern = "\d+(\.\d+)?";
-        input.title = "Enter a number, e.g. 42 or 3.14";
-        input.required = true;
-        input.dataset.last = "";
-        
-        input.addEventListener("change", () => {
-            if (validNumber.test(input.value)) {
-                // input.dataset.last = input.value;
-                currentFormula.variables[v] = parseFloat(input.value);
-            } else {
-                input.value = (currentFormula.variables[v]) ? currentFormula.variables[v] : "";
-            }
-        });
-        li.appendChild(input);
-
-        math.appendChild(li);
-    });
-}
-*/
-
-/*
-function tryCalculation() {
-    if (!currentFormula) 
-        return null;
-
-    // check if variables are filled
-    for (const v of Object.keys(currentFormula.variables)) {
-        if (currentFormula.variables[v] == null) 
-            return null;
-    }
-    
-    return currentFormula.calculate(currentFormula.variables);
-}
-*/
-
-// selectFormula(formulaSelect.value);
