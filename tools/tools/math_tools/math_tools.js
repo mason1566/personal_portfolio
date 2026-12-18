@@ -35,15 +35,21 @@ class CalculatorModel {
         variables[variable] = value;
     }
 
+    areVariablesSet() {
+        for (const v in this.variables) {
+            if (this.variables[v] == null || this.variables[v] === "")
+                return false;
+        }
+        return true;
+    }
+
     calculate() {
         if (!this.currentFormula)
             throw new Error("No formula is set.");
 
         // check if variables are filled
-        for (const v in this.variables) {
-            if (this.variables[v] == null)
-                throw new Error("Variable(s) not set.");
-        }
+        if (!this.areVariablesSet())
+            throw new Error("Variable(s) not set.");
 
         return this.currentFormula.calculate(this.variables);
     }
@@ -131,20 +137,31 @@ class CalculatorController {
         this.view.renderFormula(formula);
 
         // set up input event listeners
-        Object.keys(this.view.inputs).forEach(v => {
-            this.view.inputs[v].addEventListener("input", () => {
-                this.view.inputs[v].value = sanitizeDecimalInput(this.view.inputs[v].value);
-                this.model.variables[v] = parseFloat(this.view.inputs[v].value);
+        Object.keys(this.view.inputs).forEach(k => {
+            this.view.inputs[k].addEventListener("input", () => {
+                this.view.inputs[k].value = sanitizeDecimalInput(this.view.inputs[k].value);
+                this.model.variables[k] = parseFloat(this.view.inputs[k].value);
+                this.update();
             });
         });
+
+        Object.entries(this.view.inputs).forEach(([k, v]) => {
+            v.addEventListener("input", () => {
+                v.value = sanitizeDecimalInput(v.value);
+                this.model.variables[k] = (v.value) ? parseFloat(v.value) : "";
+                this.update();
+            });
+        })
+
+        this.update();
     }
 
-    tryCalculation() {
+    update() {
         try {
             let result = this.model.calculate();
             this.view.renderResult(result);
         } catch (e) {
-            console.error(e);
+            this.view.renderResult(e.message)
         }
     }
 }
