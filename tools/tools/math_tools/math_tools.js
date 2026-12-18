@@ -1,4 +1,5 @@
 import Decimal from "./decimal.mjs";
+import { formulas } from "./formulas.js";
 
 class Formula {
     constructor({ name, lhs, rhs, variablesArray, calculateFunc }) {
@@ -178,21 +179,4 @@ function sanitizeDecimalInput(input) {
     return valid;
 }
 
-const formulas = [
-    new Formula({
-        name: "Voltage",
-        lhs: "V",
-        rhs: "I × R",
-        variablesArray: [ "I", "R" ],
-        calculateFunc: ({ I, R}) => I.times(R),
-    }),
-    new Formula({
-        name: "Slope-Intercept",
-        lhs: "y",
-        rhs: "mx + b",
-        variablesArray: [ "m", "x", "b" ],
-        calculateFunc: ({ m, x, b }) => m.times(x).plus(b),
-    }),
-]
-
-const controller = new CalculatorController(formulas);
+const controller = new CalculatorController(formulas.map(f => new Formula(f)));
