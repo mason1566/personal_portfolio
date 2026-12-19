@@ -1,13 +1,27 @@
 import Decimal from "./decimal.mjs";
 import { formulas } from "./formulas.js";
 
+class MathSymbol {
+    symbol;
+    name;
+    description;
+
+    constructor({ symbol, name, description }) {
+        this.symbol = symbol;
+        this.name = name;
+        this.description = description;
+    }
+}
+
 class Formula {
-    constructor({ name, lhs, rhs, variablesArray, calculateFunc }) {
+    constructor({ name, lhs, rhs, variablesArray, calculateFunc, description = "", symbols = [] }) {
         this.name = name;
         this.lhs = lhs;
         this.rhs = rhs;
         this.variables = variablesArray;
         this.calculate = calculateFunc;
+        this.description = description;
+        this.symbols = symbols.map(s => new MathSymbol(s));
     }
 }
 
@@ -78,14 +92,22 @@ class CalculatorView {
         this.mathDiv.innerHTML = "";
         this.inputs = {};
 
-        // create header explaining formula
+        // create formula header
         const details = document.createElement("details");
         details.innerHTML = `
             <summary>
                 <b>${formula.name}:</b> ${formula.lhs} = ${formula.rhs}
             </summary>
-            <b>Description:</b> Test Description
         `;
+        const infoDiv = document.createElement("div");
+        const addInfo = (key, value) => {
+            const p = document.createElement("p");
+            p.innerHTML = `<b>${key}:</b> ${value}`;
+            infoDiv.appendChild(p);
+        };
+        addInfo("Description", formula.description);
+        formula.symbols.forEach(s => addInfo(`${s.symbol} (${s.name})`, s.description));
+        details.appendChild(infoDiv)
         this.mathDiv.appendChild(details);
         
         // setup variable input elements
